@@ -376,6 +376,7 @@ int32_t barcode_main(void* p) {
         "UPC-A: 11-12 characters\n"
         "EAN-8: 7-8 characters\n"
         "EAN-13: 12-13 characters\n"
+        "Code25 - even # of \ncharacters\n"
         "Code128C - even # of \ncharacters\n"
         "\n"
         "\e#Invalid Characters\n"

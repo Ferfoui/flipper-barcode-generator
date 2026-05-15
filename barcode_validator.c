@@ -7,6 +7,9 @@ void barcode_loader(BarcodeData* barcode_data) {
     case EAN13:
         ean_upc_loader(barcode_data);
         break;
+    case CODE25:
+        code_25_loader(barcode_data);
+        break;
     case CODE39:
         code_39_loader(barcode_data);
         break;
@@ -132,6 +135,13 @@ void ean_upc_loader(BarcodeData* barcode_data) {
         //append the check digit to the correct data string
         furi_string_push_back(barcode_data->correct_data, check_digit_char);
     }
+}
+
+/**
+ * Loads an interleaved 2 of 5 barcode
+ */
+void code_25_loader(BarcodeData* barcode_data) {
+    //TODO: implement code 25 loader
 }
 
 void code_39_loader(BarcodeData* barcode_data) {

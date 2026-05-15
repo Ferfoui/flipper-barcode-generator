@@ -241,6 +241,10 @@ static void draw_upc_a(Canvas* canvas, BarcodeData* barcode_data) {
     x = draw_bits(canvas, end_bits, x, y, width, height + 5);
 }
 
+static void draw_code_25(Canvas* canvas, BarcodeData* barcode_data) {
+    //TODO implement code 25 drawer
+}
+
 static void draw_code_39(Canvas* canvas, BarcodeData* barcode_data) {
     FuriString* raw_data = barcode_data->raw_data;
     FuriString* barcode_digits = barcode_data->correct_data;
@@ -402,6 +406,9 @@ static void barcode_draw_callback(Canvas* canvas, void* ctx) {
             break;
         case EAN13:
             draw_ean_13(canvas, data);
+            break;
+        case CODE25:
+            draw_code_25(canvas, data);
             break;
         case CODE39:
             draw_code_39(canvas, data);

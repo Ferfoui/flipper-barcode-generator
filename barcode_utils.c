@@ -27,6 +27,14 @@ void init_types() {
     ean_13->start_pos = 16;
     barcode_type_objs[EAN13] = ean_13;
 
+    BarcodeTypeObj* code_25 = malloc(sizeof(BarcodeTypeObj));
+    code_25->name = "CODE-25";
+    code_25->type = CODE25;
+    code_25->min_digits = 2;
+    code_25->max_digits = -1;
+    code_25->start_pos = 0;
+    barcode_type_objs[CODE25] = code_25;
+
     BarcodeTypeObj* code_39 = malloc(sizeof(BarcodeTypeObj));
     code_39->name = "CODE-39";
     code_39->type = CODE39;
@@ -83,6 +91,9 @@ BarcodeTypeObj* get_type(FuriString* type_string) {
     }
     if(furi_string_cmp_str(type_string, "EAN-13") == 0) {
         return barcode_type_objs[EAN13];
+    }
+    if(furi_string_cmp_str(type_string, "CODE-25") == 0) {
+        return barcode_type_objs[CODE25];
     }
     if(furi_string_cmp_str(type_string, "CODE-39") == 0) {
         return barcode_type_objs[CODE39];

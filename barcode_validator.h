@@ -8,6 +8,7 @@ void ean_upc_loader(BarcodeData* barcode_data);
 void upc_a_loader(BarcodeData* barcode_data);
 void ean_8_loader(BarcodeData* barcode_data);
 void ean_13_loader(BarcodeData* barcode_data);
+void code_25_loader(BarcodeData* barcode_data);
 void code_39_loader(BarcodeData* barcode_data);
 void code_128_loader(BarcodeData* barcode_data);
 void code_128c_loader(BarcodeData* barcode_data);
