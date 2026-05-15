@@ -43,6 +43,7 @@ int calculate_check_digit(BarcodeData* barcode_data) {
     case EAN13:
         check_digit = calculate_ean_upc_check_digit(barcode_data);
         break;
+    case CODE25:
     case CODE39:
     case CODE128:
     case CODE128C:
@@ -141,7 +142,17 @@ void ean_upc_loader(BarcodeData* barcode_data) {
  * Loads an interleaved 2 of 5 barcode
  */
 void code_25_loader(BarcodeData* barcode_data) {
-    //TODO: implement code 25 loader
+    int barcode_length = furi_string_size(barcode_data->raw_data);
+
+    int min_digits = barcode_data->type_obj->min_digits;
+
+    //check the length of the barcode, must contain atleast 2 character,
+    //and must contain an even number of characters
+    if((barcode_length < min_digits) || (barcode_length & 1)) {
+        barcode_data->reason = WrongNumberOfDigits;
+        barcode_data->valid = false;
+        return;
+    }
 }
 
 void code_39_loader(BarcodeData* barcode_data) {
